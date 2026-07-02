@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-heartbeat"></i>
+            <span>MediCare</span>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" data-tab="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="medicines">
+                <i class="fas fa-pills"></i>
+                <span>About Medicines</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="donor">
+                <i class="fas fa-hand-holding-medical"></i>
+                <span>Donor Data</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="locations">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Locations</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="medical-stores">
+                <i class="fas fa-hospital"></i>
+                <span>Medical Stores</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="medicine-order">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Order Medicine</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="blood-request">
+                <i class="fas fa-tint"></i>
+                <span>Blood Request</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="profile">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+            <a href="#" class="nav-link" data-tab="chatbot">
+                <i class="fas fa-robot"></i>
+                <span>AI Chat Bot</span>
+            </a>
+        </nav>
+        <div class="user-info" id="userProfile">
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <span id="userName">User</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="tab-content active">
+            <h1 class="page-title">Welcome to MediCare</h1>
+            <p class="page-subtitle">Your health and wellness companion</p>
+            
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>Health is Wealth</h2>
+                    <p>Discover essential medical information, medicine precautions, and connect with blood donors in your community.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop" alt="Medical care">
+                </div>
+            </div>
+
+            <div class="home-stats">
+                <div class="home-stat">
+                    <i class="fas fa-pills"></i>
+                    <div class="home-stat-value" data-target="150">0</div>
+                    <div class="home-stat-label">Medicines Catalogued</div>
+                </div>
+                <div class="home-stat">
+                    <i class="fas fa-hand-holding-medical"></i>
+                    <div class="home-stat-value" data-target="0" id="homeDonors">0</div>
+                    <div class="home-stat-label">Donors Registered</div>
+                </div>
+                <div class="home-stat">
+                    <i class="fas fa-users"></i>
+                    <div class="home-stat-value" data-target="500">0</div>
+                    <div class="home-stat-label">Users Helped</div>
+                </div>
+                <div class="home-stat">
+                    <i class="fas fa-heartbeat"></i>
+                    <div class="home-stat-value" data-target="100">0</div>
+                    <div class="home-stat-label">Health Tips</div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=400&h=250&fit=crop" alt="Medicines">
+                    </div>
+                    <div class="card-body">
+                        <h3>Safe Medicine Usage</h3>
+                        <p>Learn about proper medicine storage, dosage guidelines, and potential side effects to ensure safe medication practices.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=250&fit=crop" alt="Blood donation">
+                    </div>
+                    <div class="card-body">
+                        <h3>Blood Donation</h3>
+                        <p>One donation can save up to three lives. Join our community of donors and make a difference today.</p>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-image">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=400&h=250&fit=crop" alt="Healthcare">
+                    </div>
+                    <div class="card-body">
+                        <h3>Preventive Care</h3>
+                        <p>Regular check-ups, vaccinations, and a healthy lifestyle are key to preventing diseases and maintaining wellness.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="video-section">
+                <h2>Health Awareness Videos</h2>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/0y0X2L15e1w" title="Medicine Safety" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h4>Medicine Safety Tips</h4>
+                    </div>
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/8vHze9p1iUo" title="Blood Donation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <h4>Importance of Blood Donation</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="precautions-section">
+                <h2>General Health Precautions</h2>
+                <div class="precaution-list">
+                    <div class="precaution-item">
+                        <i class="fas fa-hand-wash"></i>
+                        <div>
+                            <h4>Hand Hygiene</h4>
+                            <p>Wash hands frequently with soap for at least 20 seconds to prevent infections.</p>
+                        </div>
+                    </div>
+                    <div class="precaution-item">
+                        <i class="fas fa-head-side-mask"></i>
+                        <div>
+                            <h4>Respiratory Hygiene</h4>
+                            <p>Cover your mouth and nose when coughing or sneezing to prevent spreading germs.</p>
+                        </div>
+                    </div>
+                    <div class="precaution-item">
+                        <i class="fas fa-shield-virus"></i>
+                        <div>
+                            <h4>Vaccination</h4>
+                            <p>Stay up-to-date with recommended vaccines for your age and health condition.</p>
+                        </div>
+                    </div>
+                    <div class="precaution-item">
+                        <i class="fas fa-apple-alt"></i>
+                        <div>
+                            <h4>Balanced Diet</h4>
+                            <p>Eat a variety of fruits, vegetables, and whole grains to maintain immune health.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Medicines Section -->
+        <section id="medicines" class="tab-content">
+            <h1 class="page-title">About Medicines</h1>
+            <p class="page-subtitle">Essential information about medications and precautions</p>
+
+            <div class="medicine-categories">
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-tablets"></i>
+                        <h3>Common Pain Relievers</h3>
+                    </div>
+                    <div class="category-body">
+                        <ul>
+                            <li><strong>Paracetamol (Acetaminophen):</strong> Take every 4-6 hours. Do not exceed 4g per day. Avoid alcohol.</li>
+                            <li><strong>Ibuprofen:</strong> Take with food. Not recommended for stomach ulcer patients.</li>
+                            <li><strong>Aspirin:</strong> Take with water. Not for children under 16. May cause stomach irritation.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-capsules"></i>
+                        <h3>Antibiotics</h3>
+                    </div>
+                    <div class="category-body">
+                        <ul>
+                            <li><strong>Complete the full course</strong> even if you feel better.</li>
+                            <li><strong>Never share</strong> antibiotics with others.</li>
+                            <li>Some antibiotics reduce effectiveness of <strong>birth control pills</strong>.</li>
+                            <li>Take at evenly spaced times. Some require empty stomach.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-prescription-bottle-alt"></i>
+                        <h3>Prescription Medications</h3>
+                    </div>
+                    <div class="category-body">
+                        <ul>
+                            <li>Always follow <strong>doctor's instructions</strong> on dosage.</li>
+                            <li>Never stop prescribed medication <strong>without consulting</strong> your doctor.</li>
+                            <li>Inform your doctor about <strong>all medications</strong> you are taking.</li>
+                            <li>Store in original containers with labels intact.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>General Precautions</h3>
+                    </div>
+                    <div class="category-body">
+                        <ul>
+                            <li>Check <strong>expiry dates</strong> before taking any medicine.</li>
+                            <li>Store medicines in a <strong>cool, dry place</strong> away from sunlight.</li>
+                            <li>Keep all medicines <strong>out of reach</strong> of children.</li>
+                            <li>Dispose expired medicines properly - do not flush down toilet.</li>
+                            <li>Avoid <strong>self-medication</strong> for serious conditions.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="medicine-tips">
+                <h2>Medicine Storage Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <i class="fas fa-temperature-low"></i>
+                        <h4>Temperature</h4>
+                        <p>Most medicines should be stored at room temperature (15-25 C). Check labels for specific requirements.</p>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-tint-slash"></i>
+                        <h4>Moisture</h4>
+                        <p>Keep medicines away from bathrooms and sinks. Use silica gel packets for moisture control.</p>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-sun"></i>
+                        <h4>Light</h4>
+                        <p>Store light-sensitive medicines in dark containers or original opaque packaging.</p>
+                    </div>
+                    <div class="tip-item">
+                        <i class="fas fa-lock"></i>
+                        <h4>Safety</h4>
+                        <p>Use child-resistant containers and store in locked cabinets if you have young children.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donor Data Section -->
+        <section id="donor" class="tab-content">
+            <h1 class="page-title">Blood Donor Data</h1>
+            <p class="page-subtitle">View and manage blood donor registrations</p>
+
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div>
+                        <span class="stat-number" id="totalDonors">0</span>
+                        <span class="stat-label">Total Donors</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <div>
+                        <span class="stat-number" id="interestedDonors">0</span>
+                        <span class="stat-label">Interested to Donate</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-tint"></i>
+                    <div>
+                        <span class="stat-number" id="eligibleDonors">0</span>
+                        <span class="stat-label">Eligible (Age 18+)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="donor-table-container">
+                <h2>Registered Donors</h2>
+                <div class="donor-filters">
+                    <div class="filter-group">
+                        <input type="text" id="donorSearch" placeholder="Search by location or address..." oninput="filterDonors()">
+                    </div>
+                    <div class="filter-group">
+                        <select id="bloodGroupFilter" onchange="filterDonors()">
+                            <option value="">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <select id="interestFilter" onchange="filterDonors()">
+                            <option value="">All</option>
+                            <option value="yes">Interested Only</option>
+                            <option value="no">Not Interested</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="donor-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Location</th>
+                                <th>Blood Group</th>
+                                <th>Interested</th>
+                                <th>Requests</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <p id="noDonorsMessage" class="no-data">No donor registrations found.</p>
+            </div>
+        </section>
+
+        <!-- Locations Section -->
+        <section id="locations" class="tab-content">
+            <h1 class="page-title">Locations</h1>
+            <p class="page-subtitle">Track live location and manage saved locations for yourself and loved ones</p>
+
+            <div class="stats-bar">
+                <div class="stat-card" id="liveLocationCard">
+                    <i class="fas fa-crosshairs"></i>
+                    <div>
+                        <span class="stat-label">Your Live Location</span>
+                        <span class="stat-number" id="liveLocationText">Click to get location</span>
+                    </div>
+                    <button class="action-btn-small" onclick="getLiveLocation()">
+                        <i class="fas fa-location-arrow"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="map-container">
+                <div class="map-header">
+                    <h3><i class="fas fa-map"></i> Your Location on Map</h3>
+                    <a class="btn-small" id="openGoogleMapsLink" href="https://www.google.com/maps" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Open in Google Maps
+                    </a>
+                </div>
+                <div class="map-iframe-wrapper">
+                    <iframe id="locationMapFrame" src="https://www.google.com/maps?q=Hyderabad&z=13&output=embed" width="100%" height="350" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <p class="map-hint"><i class="fas fa-info-circle"></i> Click "Get Location" above to update the map with your exact GPS coordinates.</p>
+            </div>
+
+            <div class="locations-container">
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3><i class="fas fa-user"></i> My Location</h3>
+                        <button class="btn-small" onclick="editMyLocation()">
+                            <i class="fas fa-pen"></i> Edit
+                        </button>
+                    </div>
+                    <div class="location-card" id="myLocationCard">
+                        <div class="location-info">
+                            <i class="fas fa-map-marker-alt location-icon"></i>
+                            <div class="location-details">
+                                <span class="location-name" id="myLocName">Not set</span>
+                                <span class="location-address" id="myLocAddress">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-section">
+                    <div class="location-header">
+                        <h3><i class="fas fa-users"></i> Family & Friends Locations</h3>
+                        <button class="btn-small primary" onclick="addNewLocation()">
+                            <i class="fas fa-plus"></i> Add Location
+                        </button>
+                    </div>
+                    <div class="saved-locations" id="savedLocationsList">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Stores & Hospitals Section -->
+        <section id="medical-stores" class="tab-content">
+            <h1 class="page-title">Nearby Medical Stores & Hospitals</h1>
+            <p class="page-subtitle">Find real pharmacies and hospitals near your location on Google Maps</p>
+
+            <div class="location-selector-bar">
+                <label for="storeLocationSelect">Show near:</label>
+                <select id="storeLocationSelect" onchange="loadNearbyStores()">
+                    <option value="">Select a location...</option>
+                </select>
+                <button class="btn-small primary" onclick="getLiveLocationForStores()">
+                    <i class="fas fa-crosshairs"></i> Use My Live Location
+                </button>
+            </div>
+
+            <div class="map-category-bar">
+                <button class="category-btn active" id="btnStores" onclick="setStoreCategory('stores')">
+                    <i class="fas fa-pills"></i> Medical Stores
+                </button>
+                <button class="category-btn" id="btnHospitals" onclick="setStoreCategory('hospitals')">
+                    <i class="fas fa-hospital"></i> Hospitals
+                </button>
+                <button class="category-btn" id="btnAll" onclick="setStoreCategory('all')">
+                    <i class="fas fa-clinic-medical"></i> All
+                </button>
+            </div>
+
+            <div class="map-container" style="margin-top:16px">
+                <div class="map-header">
+                    <h3><i class="fas fa-map-marked-alt"></i> Real Stores & Hospitals on Map</h3>
+                    <a class="btn-small" id="storesMapLink" href="https://www.google.com/maps/search/medical+store+near+me" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Open Full Map
+                    </a>
+                </div>
+                <div class="map-iframe-wrapper">
+                    <iframe id="storesMapFrame" src="https://www.google.com/maps/search/medical+store+near+Hyderabad?output=embed" width="100%" height="400" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <p class="map-hint"><i class="fas fa-info-circle"></i> Real medical stores and hospitals are shown as pins on the map above. Click a pin for name, address, phone and directions. Use the category buttons to switch between stores and hospitals.</p>
+            </div>
+
+            <div class="store-instructions">
+                <div class="info-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>How to find a store:</strong>
+                        <ol>
+                            <li>Select your location above or click "Use My Live Location"</li>
+                            <li>Choose category: Medical Stores or Hospitals</li>
+                            <li>See real stores pinned on the Google Map</li>
+                            <li>Click any pin for store name, address, phone &amp; directions</li>
+                            <li>Or click "Open Full Map" for complete details</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medicine Order Section -->
+        <section id="medicine-order" class="tab-content">
+            <h1 class="page-title">Order Medicine</h1>
+            <p class="page-subtitle">Select your location on the map, find nearby stores, then place your order</p>
+
+            <!-- Step 1: Location Selection -->
+            <div class="order-form-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Step 1: Choose Delivery Location</h3>
+                <div class="map-container" style="margin:16px 0">
+                    <div class="map-iframe-wrapper">
+                        <iframe id="orderMapFrame" src="https://www.google.com/maps?q=Hyderabad&z=13&output=embed" width="100%" height="300" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Select Saved Location</label>
+                        <select id="orderLocationSelect" onchange="updateOrderMapAndStores()">
+                            <option value="">Select delivery location...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Or Type Area / City</label>
+                        <input type="text" id="orderManualLocation" placeholder="Enter area or city name" onchange="updateOrderMapFromInput()">
+                    </div>
+                </div>
+                <button class="btn-small primary" onclick="findNearbyStoresForOrder()">
+                    <i class="fas fa-search-location"></i> Find Nearby Medical Stores
+                </button>
+            </div>
+
+            <!-- Step 2: Nearby Stores on Map -->
+            <div class="order-form-card" id="orderStorePicker" style="display:none">
+                <h3><i class="fas fa-hospital"></i> Step 2: Select a Medical Store / Hospital</h3>
+                <p class="hint-text">Real stores near your location are shown below on Google Maps. Click any pin for store name, address and phone. Then type the store name here:</p>
+                <div class="map-iframe-wrapper" style="margin:12px 0">
+                    <iframe id="orderStoresMapFrame" src="" width="100%" height="320" style="border:0;border-radius:12px" allowfullscreen loading="lazy"></iframe>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex:2">
+                        <label>Store / Hospital Name <small>(type name from map pin)</small></label>
+                        <input type="text" id="selectedOrderStore" placeholder="e.g. Apollo Pharmacy, City Hospital">
+                    </div>
+                    <div class="form-group" style="flex:1">
+                        <label>Store Phone <small>(optional)</small></label>
+                        <input type="tel" id="orderStorePhone" placeholder="Store contact number">
+                    </div>
+                </div>
+                <a class="btn-small" id="orderStoresMapLink" href="https://www.google.com/maps/search/medical+store+near+me" target="_blank" style="display:inline-block;margin-top:8px">
+                    <i class="fas fa-external-link-alt"></i> Open Full Google Maps for Details
+                </a>
+            </div>
+
+            <!-- Step 3: Medicine Details -->
+            <div class="order-form-card" id="orderMedicineDetails">
+                <h3><i class="fas fa-pills"></i> Step 3: Medicine Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Medicine Name</label>
+                        <input type="text" id="orderMedicineName" placeholder="Enter medicine name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Quantity</label>
+                        <input type="number" id="orderQuantity" value="1" min="1" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Order For</label>
+                        <select id="orderForSelect" onchange="toggleCustomRecipient()">
+                            <option value="self">Myself</option>
+                            <option value="parent">Parent</option>
+                            <option value="friend">Friend</option>
+                            <option value="other">Other Relative</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="customRecipientGroup" style="display:none;">
+                        <label>Recipient Name</label>
+                        <input type="text" id="orderRecipientName" placeholder="Enter recipient name">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Contact Phone</label>
+                        <input type="tel" id="orderContactPhone" placeholder="Your phone number for store to contact you" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Store (from Step 2)</label>
+                        <input type="text" id="orderStoreDisplay" readonly placeholder="Type store name in Step 2" style="background:#f8f9fa">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="orderNotes" rows="2" placeholder="Prescription details, dosage, or special instructions"></textarea>
+                </div>
+                <button class="submit-btn" onclick="placeMedicineOrder()">
+                    <i class="fas fa-paper-plane"></i> Place Order
+                </button>
+            </div>
+
+            <div class="orders-list">
+                <h3>My Orders</h3>
+                <div id="ordersListContainer">
+                    <p class="no-data">No orders placed yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Request Section -->
+        <section id="blood-request" class="tab-content">
+            <h1 class="page-title">Blood Request</h1>
+            <p class="page-subtitle">Request blood donation from matching donors near your location</p>
+
+            <div class="blood-request-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Required Blood Group</label>
+                        <select id="requestBloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Location / City</label>
+                        <input type="text" id="requestLocation" placeholder="Enter city or area">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="requestPatientName" placeholder="Patient name">
+                    </div>
+                    <div class="form-group">
+                        <label>Urgency</label>
+                        <select id="requestUrgency">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="critical">Critical</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Hospital / Address</label>
+                    <textarea id="requestHospital" rows="2" placeholder="Hospital name and full address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="requestContact" placeholder="Contact number for donors to reach you">
+                </div>
+                <button class="submit-btn" onclick="submitBloodRequest()">
+                    <i class="fas fa-bullhorn"></i> Find Matching Donors
+                </button>
+            </div>
+
+            <div class="matching-donors" id="matchingDonorsSection" style="display:none;">
+                <h3>Matching Donors</h3>
+                <div class="donors-grid" id="matchingDonorsGrid"></div>
+            </div>
+
+            <div class="requests-list">
+                <h3>My Blood Requests</h3>
+                <div id="myRequestsList">
+                    <p class="no-data">No blood requests made yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="tab-content">
+            <h1 class="page-title">My Profile</h1>
+            <p class="page-subtitle">Your account and donor information</p>
+
+            <div class="profile-page-card">
+                <div class="profile-avatar-section">
+                    <div class="profile-large-avatar" id="profileLargeAvatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <button class="btn-small primary" onclick="uploadProfilePhoto()">
+                        <i class="fas fa-camera"></i> Change Photo
+                    </button>
+                </div>
+                <div class="profile-details-section">
+                    <h2 id="profileName">User</h2>
+                    <p class="profile-email" id="profileEmail">user@email.com</p>
+
+                    <div class="profile-info-grid">
+                        <div class="profile-info-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <span class="label">Email</span>
+                                <span class="value" id="profileEmailDetail">-</span>
+                            </div>
+                        </div>
+                        <div class="profile-info-item">
+                            <i class="fas fa-hand-holding-medical"></i>
+                            <div>
+                                <span class="label">Donor Status</span>
+                                <span class="value" id="profileDonorStatus">Not registered</span>
+                            </div>
+                        </div>
+                        <div class="profile-info-item" id="profileBloodGroupItem" style="display:none">
+                            <i class="fas fa-tint"></i>
+                            <div>
+                                <span class="label">Blood Group</span>
+                                <span class="value" id="profileBloodGroup">-</span>
+                            </div>
+                        </div>
+                        <div class="profile-info-item" id="profilePhoneItem" style="display:none">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <span class="label">Phone</span>
+                                <span class="value" id="profilePhone">-</span>
+                            </div>
+                        </div>
+                        <div class="profile-info-item" id="profileLocationItem" style="display:none">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <span class="label">Location</span>
+                                <span class="value" id="profileLocation">-</span>
+                            </div>
+                        </div>
+                        <div class="profile-info-item" id="profileAgeItem" style="display:none">
+                            <i class="fas fa-birthday-cake"></i>
+                            <div>
+                                <span class="label">Age</span>
+                                <span class="value" id="profileAge">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn-small primary" onclick="toggleDarkMode()">
+                            <i class="fas fa-moon" id="profileDarkIcon"></i> Toggle Dark Mode
+                        </button>
+                        <button class="btn-small" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-admin-section" id="adminSection" style="display:none">
+                <h2><i class="fas fa-shield-alt"></i> Admin Panel</h2>
+                <div class="admin-cards">
+                    <div class="admin-card">
+                        <h3>All Registered Users</h3>
+                        <div id="adminUsersList" class="admin-list">
+                            <p class="no-data">Loading users...</p>
+                        </div>
+                    </div>
+                    <div class="admin-card">
+                        <h3>Donor Data Actions</h3>
+                        <button class="btn-small primary" onclick="downloadDonorData()">
+                            <i class="fas fa-download"></i> Download Donor Data (CSV)
+                        </button>
+                        <button class="btn-small" onclick="downloadUserData()">
+                            <i class="fas fa-download"></i> Download User Data (JSON)
+                        </button>
+                        <button class="btn-small danger" onclick="clearAllDonors()" style="margin-top:8px">
+                            <i class="fas fa-trash-alt"></i> Clear All Donor Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Chat Bot Section -->
+        <section id="chatbot" class="tab-content">
+            <h1 class="page-title">AI Medical Assistant</h1>
+            <p class="page-subtitle">Ask health-related questions and get instant advice</p>
+
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>Hello! I'm your AI Medical Assistant. I can provide general health advice, medicine precautions, and wellness tips. <strong>Note: I am not a substitute for professional medical advice.</strong></p>
+                            <p>How can I help you today?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-suggestions">
+                    <button class="suggestion-btn" onclick="sendSuggestion('What are common side effects of pain relievers?')">Pain reliever side effects?</button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('How to store medicines safely?')">Medicine storage tips?</button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('Who can donate blood?')">Blood donation eligibility?</button>
+                    <button class="suggestion-btn" onclick="sendSuggestion('What are general health precautions?')">Health precautions?</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type your health question..." autocomplete="off">
+                    <button id="sendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Monthly Donation Check Modal -->
+    <div id="donationCheckModal" class="modal-overlay" style="display:none">
+        <div class="modal-card">
+            <h3><i class="fas fa-tint"></i> Blood Donation Check</h3>
+            <p>It's been a while since we checked. <strong>Did you donate blood recently?</strong></p>
+            <div class="modal-actions">
+                <button class="btn-small" onclick="closeDonationCheck()">No, Not Yet</button>
+                <button class="btn-small primary" onclick="showDonationDateInput()">Yes, I Donated</button>
+            </div>
+            <div id="donationDateInput" style="display:none; margin-top:16px">
+                <label>How many days ago did you donate?</label>
+                <input type="number" id="donationDaysAgo" min="0" max="365" placeholder="e.g. 15">
+                <button class="btn-small primary" onclick="saveDonationDate()" style="margin-top:8px">
+                    <i class="fas fa-check"></i> Save
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+    <script src="dashboard-locations.js"></script>
+</body>
+</html>

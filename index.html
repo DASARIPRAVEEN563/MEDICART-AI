@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>MediCartAI</title>
+	<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css'>
+	<link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+	<!-- Splash Screen -->
+	<div id="splashScreen" class="splash-screen">
+		<div class="particles">
+			<i class="fas fa-heartbeat particle p1"></i>
+			<i class="fas fa-plus particle p2"></i>
+			<i class="fas fa-heart particle p3"></i>
+			<i class="fas fa-stethoscope particle p4"></i>
+			<i class="fas fa-heartbeat particle p5"></i>
+			<i class="fas fa-plus particle p6"></i>
+			<i class="fas fa-heart particle p7"></i>
+			<i class="fas fa-user-md particle p8"></i>
+		</div>
+		<div class="ecg-line"></div>
+		<div class="splash-content">
+			<div class="beating-heart" id="splashHeart">
+				<div class="heart-glow"></div>
+				<i class="fas fa-heart"></i>
+				<div class="heart-ring"></div>
+				<div class="heart-ring ring-2"></div>
+			</div>
+			<h1 class="splash-title">MediCartAI</h1>
+			<p class="splash-subtitle">Click the heart to begin</p>
+		</div>
+	</div>
+
+	<div class="container" id="container" style="display:none;">
+		<div class="form-container sign-up-container">
+			<form action="#">
+				<h1>Create Account</h1>
+				<div class="social-container">
+					<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+					<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+					<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+				</div>
+				<span>or use your email for registration</span>
+				<input type="text" id="signupName" placeholder="Name" required />
+				<input type="email" id="signupEmail" placeholder="Email" required />
+				<input type="password" id="signupPassword" placeholder="Password" required />
+				<div class="security-question">
+					<select id="securityQuestion" required>
+						<option value="">Select Security Question</option>
+						<option value="pet">What is your first pet's name?</option>
+						<option value="school">What was the name of your first school?</option>
+						<option value="city">In which city were you born?</option>
+						<option value="mother">What is your mother's name?</option>
+						<option value="color">What is your favorite color?</option>
+					</select>
+					<input type="text" id="securityAnswer" placeholder="Security Answer" required />
+				</div>
+				<button type="submit">Sign Up</button>
+			</form>
+		</div>
+		<div class="form-container sign-in-container">
+			<form action="#">
+				<h1>Sign in</h1>
+				<div class="social-container">
+					<a href="#" class="social"><i class="fab fa-facebook-f"></i></a>
+					<a href="#" class="social"><i class="fab fa-google-plus-g"></i></a>
+					<a href="#" class="social"><i class="fab fa-linkedin-in"></i></a>
+				</div>
+				<span>or use your account</span>
+				<input type="email" id="signinEmail" placeholder="Email" />
+				<input type="password" id="signinPassword" placeholder="Create a Password" />
+				<a href="#" id="forgotPasswordLink">Forgot your password?</a>
+				<button>Sign In</button>
+			</form>
+		</div>
+		<div class="overlay-container">
+			<div class="overlay">
+				<div class="overlay-panel overlay-left">
+					<h1>Welcome Back!</h1>
+					<p>To keep connected with us please login with your personal info</p>
+					<button class="ghost" id="signIn">Sign In</button>
+				</div>
+				<div class="overlay-panel overlay-right">
+					<h1>Hello, Friend!</h1>
+					<p>Enter your personal details and start journey with us</p>
+					<button class="ghost" id="signUp">Sign Up</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Forget Password Modal -->
+	<div id="forgetPasswordModal" class="social-modal">
+		<div class="modal-content">
+			<span class="close" id="closeForgetModal">&times;</span>
+			<h2>Reset Password</h2>
+			<p id="resetSubtitle">Enter your email to verify your account</p>
+			
+			<!-- Step 1: Email verification -->
+			<div id="step1">
+				<form id="verifyEmailForm">
+					<input type="email" id="resetEmail" placeholder="Email" required />
+					<button type="submit" class="submit-btn">Verify Email</button>
+				</form>
+			</div>
+			
+			<!-- Step 2: Security question -->
+			<div id="step2" style="display: none;">
+				<p id="displayQuestion" style="font-weight: 600; color: #333; margin-bottom: 15px;"></p>
+				<form id="verifyAnswerForm">
+					<input type="text" id="resetAnswer" placeholder="Security Answer" required />
+					<button type="submit" class="submit-btn">Verify Answer</button>
+				</form>
+			</div>
+			
+			<!-- Step 3: New password -->
+			<div id="step3" style="display: none;">
+				<form id="resetPasswordForm">
+					<input type="password" id="newPassword" placeholder="New Password" required />
+					<input type="password" id="confirmNewPassword" placeholder="Confirm New Password" required />
+					<button type="submit" class="submit-btn">Reset Password</button>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<!-- Social Login Modal -->
+	<div id="socialModal" class="social-modal">
+		<div class="modal-content">
+			<span class="close">&times;</span>
+			<h2 id="modalTitle">Social Login</h2>
+			<p id="modalSubtitle">Enter your details to continue</p>
+			<form id="socialLoginForm">
+				<input type="text" id="socialName" placeholder="Full Name" required />
+				<input type="email" id="socialEmail" placeholder="Email" required />
+				<button type="submit" id="socialSubmitBtn">Continue</button>
+			</form>
+		</div>
+	</div>
+
+	<script src="./script.js"></script>
+
+</body>
+</html>
